@@ -1,0 +1,68 @@
+---
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  collection:
+    name: Ansible ${{ matrix.core }} / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: '3.11'
+            core: '==2.17.0'
+          - python: '3.13'
+            core: '>=2.21.7,<2.22'
+    defaults:
+      run:
+        shell: bash
+        working-directory: ansible_collections/cavanaug/switchctl
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: ansible_collections/cavanaug/switchctl
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install ansible-core
+        env:
+          ANSIBLE_CORE_SPEC: ${{ matrix.core }}
+        run: python -m pip install "ansible-core${ANSIBLE_CORE_SPEC}"
+
+      - name: Run Ansible sanity checks
+        env:
+          PYTHON_VERSION: ${{ matrix.python }}
+        run: ansible-test sanity --requirements --python "$PYTHON_VERSION"
+
+      - name: Run tests against the mock CLI
+        run: python -B -m unittest discover -s tests -v
+
+      - name: Build and verify the Galaxy package
+        run: |
+          package_dir=$(mktemp -d)
+          ansible-galaxy collection build --output-path "$package_dir"
+          cd "$package_dir" || exit
+          tar -tzf cavanaug-switchctl-*.tar.gz > files.txt
+          grep -Fx COPYING files.txt
+          grep -Fx README.md files.txt
+          if grep -E '^(\.github|tests)(/|$)' files.txt; then
+            echo 'Galaxy package contains CI or test files.'
+            exit 1
+          fi
+
+          export ANSIBLE_COLLECTIONS_PATH="$package_dir/installed"
+          ansible-galaxy collection install --offline ./cavanaug-switchctl-*.tar.gz
+          ansible-galaxy collection verify --offline cavanaug.switchctl
+          for module in interfaces l2_interfaces vlans; do
+            ansible-doc --type module "cavanaug.switchctl.$module" > module.txt
+            test -s module.txt
+          done

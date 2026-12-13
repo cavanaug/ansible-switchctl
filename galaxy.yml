@@ -1,0 +1,19 @@
+---
+namespace: cavanaug
+name: switchctl
+version: 0.1.0
+readme: README.md
+authors:
+  - John Cavanaugh (@cavanaug)
+description: Manage switch VLANs and interfaces through the switchctl CLI
+license:
+  - GPL-3.0-or-later
+tags:
+  - networking
+  - switchctl
+repository: https://github.com/cavanaug/ansible-switchctl
+homepage: https://github.com/cavanaug/ansible-switchctl
+issues: https://github.com/cavanaug/ansible-switchctl/issues
+build_ignore:
+  - .github
+  - tests
