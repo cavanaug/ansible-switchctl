@@ -1,9 +1,18 @@
 # `cavanaug.switchctl`
 
-This collection manages switch VLAN and interface configuration through the
-`switchctl` CLI's JSON API v1. The CLI handles device communication, so the
-collection does not require Ansible network drivers or connection plugins
-such as `network_cli` or `httpapi`.
+**Automate repeatable switch changes with the playbooks you already use.**
+
+`cavanaug.switchctl` was created for people who manage affordable switches in
+homelabs, small businesses, and schools and want repeatable VLAN and port
+configuration. Gather inventory, add VLAN memberships, or configure port
+settings with the same Ansible resource modules across supported models.
+Use check and diff mode to preview changes before applying them, and
+inspect the structured before and after results.
+
+The modules call the separately installed `switchctl` CLI through its v1
+JSON API. The CLI handles device-specific communication and firmware
+capabilities, so one playbook can use the same modules without requiring
+Ansible `network_cli` or `httpapi` drivers.
 
 The planned standalone repository for **ansible-switchctl** is
 <https://github.com/cavanaug/ansible-switchctl>.
