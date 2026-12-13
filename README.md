@@ -14,8 +14,7 @@ JSON API. The CLI handles device-specific communication and firmware
 capabilities, so one playbook can use the same modules without requiring
 Ansible `network_cli` or `httpapi` drivers.
 
-The planned standalone repository for **ansible-switchctl** is
-<https://github.com/cavanaug/ansible-switchctl>.
+**ansible-switchctl** — https://github.com/cavanaug/ansible-switchctl
 
 ## Install
 
@@ -33,12 +32,12 @@ ansible-doc cavanaug.switchctl.vlans cavanaug.switchctl.interfaces cavanaug.swit
 If you already have a collection tarball, pass its path directly to
 `ansible-galaxy collection install --offline`.
 
-Install the **switchctl** CLI separately from a source checkout or binary
-that supports JSON API v1. Its planned repository is
-<https://github.com/cavanaug/switchctl>. The machine executing the module must
-run Linux, have the binary on `PATH` (or set `executable` to its absolute
-path), and be able to reach the switch. Use `connection: local` to run on
-the controller, or delegate to an execution host that meets these requirements.
+Install **switchctl** — https://github.com/cavanaug/switchctl — separately
+from a source checkout or binary supporting JSON API v1. The machine
+executing the module must run Linux, have the binary on `PATH` (or set
+`executable` to its absolute path), and be able to reach the switch. Use
+`connection: local` to run on the controller, or delegate to an execution
+host that meets these requirements.
 
 Supply `username` for switches that require one; omit it for password-only
 devices. Pass the switch password via `SWITCHCTL_PASSWORD` in the execution

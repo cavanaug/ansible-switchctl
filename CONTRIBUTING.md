@@ -1,8 +1,8 @@
 # Contributing to `cavanaug.switchctl`
 
-The planned home for **ansible-switchctl** is
-<https://github.com/cavanaug/ansible-switchctl>. Bring a reproducible playbook
-or mock case when reporting an issue. Include the collection, `ansible-core`,
+For **ansible-switchctl** — https://github.com/cavanaug/ansible-switchctl —
+bring a reproducible playbook or mock case when reporting an issue. Include
+the collection, `ansible-core`,
 and CLI versions, expected and observed behavior, and the switch model and
 firmware if relevant. Remove credentials and private addresses from examples
 and output.
@@ -64,6 +64,5 @@ collection manifest and does not contact Galaxy.
 Keep module options, examples, and return values in the embedded module
 documentation in sync with behavior. Use the mock CLI suite to cover behavior
 changes, including check mode and error handling where relevant. Keep
-device-specific behavior in **switchctl** — <https://github.com/cavanaug/switchctl>
-(planned repository) — and coordinate any changes to the JSON API with that
-project.
+device-specific behavior in **switchctl** — https://github.com/cavanaug/switchctl —
+and coordinate any changes to the JSON API with that project.
